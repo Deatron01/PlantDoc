@@ -1,0 +1,5 @@
+model,acc_original,acc_safe,f1_original,f1_safe,error_original_pct,error_safe_pct,err_leaked_pct,err_clean_matched_pct,err_clean_raw_pct,n_leaked,n_clean,n_classes_compared
+baseline,0.917,0.9067,0.9168,0.9065,8.2973,9.3331,5.0714,8.9015,9.08,3431,12264,34
+cnn,0.9525,0.9535,0.9523,0.9532,4.7462,4.6513,2.6814,4.2863,5.2472,3431,12264,34
+mobilenetv3s,0.955,0.9567,0.9546,0.9563,4.4958,4.3316,2.0985,4.6841,5.0774,3431,12264,34
+mobilenetv2,0.9668,0.9671,0.9664,0.9667,3.3235,3.2887,1.6905,3.9232,3.7197,3431,12264,34

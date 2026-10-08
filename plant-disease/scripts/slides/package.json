@@ -1,0 +1,6 @@
+{
+  "name": "plantdoc-slides",
+  "private": true,
+  "description": "Builds reports/slides.pptx from reports/tables/report_values.json",
+  "dependencies": { "pptxgenjs": "3.12.0" }
+}

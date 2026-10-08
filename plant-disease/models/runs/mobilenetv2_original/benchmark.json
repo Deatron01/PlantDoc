@@ -1,0 +1,22 @@
+{
+  "model": "mobilenetv2",
+  "params": 2306662,
+  "deploy_format": "tflite float32",
+  "img_size": 128,
+  "size_mb": 9.056812,
+  "keras_size_mb": 25.709149,
+  "latency": {
+    "mean_ms": 4.976833250001391,
+    "median_ms": 4.9309449999555,
+    "p95_ms": 5.414431699853139,
+    "std_ms": 0.23303009552523962,
+    "runs": 200
+  },
+  "latency_4threads": {
+    "mean_ms": 2.6731544400104212,
+    "median_ms": 2.6267519999692013,
+    "p95_ms": 3.2782927501102677,
+    "std_ms": 0.338538135200206,
+    "runs": 200
+  }
+}

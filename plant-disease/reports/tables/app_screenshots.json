@@ -1,0 +1,8 @@
+{
+  "high": "/Users/biotechobuda/Desktop/PlantDoc/plant-disease/data/raw/extracted/train/Tomato___Early_blight/70d0d259-85a6-4be5-8d47-dba059c5c259___RS_Erly.B 7539.JPG",
+  "low": "/Users/biotechobuda/Desktop/PlantDoc/plant-disease/data/raw/extracted/train/Tomato___Late_blight/3fb24ffc-0f4f-4990-99e9-d8170fc9f6cc___GHLB2 Leaf 131.2.JPG",
+  "run": "mobilenetv2_safe",
+  "low_true_label": "Tomato___Late_blight",
+  "url_used": "http://127.0.0.1:49625",
+  "english_page_contains_result": true
+}

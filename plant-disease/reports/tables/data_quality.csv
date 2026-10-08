@@ -1,0 +1,24 @@
+check,value
+Images in Kaggle train,70295.0
+Images in Kaggle valid,17572.0
+Images in Kaggle test folder,33.0
+Classes,38.0
+Plant species,14.0
+Corrupted / undecodable files,0.0
+Files with a byte-identical twin (md5),52.0
+Distinct source photos (file-name stem),48818.0
+Source groups after merging near-duplicates,48110.0
+Source photos present in BOTH train and valid,8869.0
+Valid images with an augmented sibling in train,10856.0
+... as % of valid,61.8
+Valid images sharing a strict group with train (%),62.5
+pHash near-duplicate pairs across train/valid (dist <= 6),23426.0
+... of these NOT explained by the file name,6786.0
+Kaggle test images that are near-duplicates of train/valid,33.0
+Flag: corrupted,0.0
+Flag: too dark,94.0
+Flag: too bright,1436.0
+Flag: low contrast,11.0
+Flag: blurry,59.0
+Flag: odd size,0.0
+Flag: non rgb,0.0

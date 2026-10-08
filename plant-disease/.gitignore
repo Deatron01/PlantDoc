@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+# raw data and intermediate files are reproducible with `make data`
+data/raw/
+data/interim/
+data/interim_*/
+# own photos are personal data - keep them local unless you decide otherwise
+data/own_photos/*
+!data/own_photos/README.md
+logs/
+reports/smoke/
+models/runs/*_smoke/
+models/*_smoke.*
+scripts/slides/node_modules/
+# per-run TFLite copies are re-created by `make eval`; node modules by `npm install`
+models/runs/*/model_float32.tflite
+reports/.slide_assets/
+reports/**/.report_assets/
+reports/**/_*_light.md
+.DS_Store

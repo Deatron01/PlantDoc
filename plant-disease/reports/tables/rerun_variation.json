@@ -1,0 +1,6 @@
+{
+  "configuration": "mobilenetv3s, leakage-safe split, robust augmentation, seed 42",
+  "first_run_test_accuracy": 0.9194,
+  "first_run_source": "logs/train_cpu_small.log, run finished 03:54 (folder later deleted by mistake)",
+  "second_run_source": "models/runs/mobilenetv3s_safe_robust/metrics_test.json"
+}

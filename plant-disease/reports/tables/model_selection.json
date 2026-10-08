@@ -1,0 +1,17 @@
+{
+  "rule": "Deployment choice for a mobile/embedded target - explicit rule instead of 'highest accuracy':\n\n    1. candidates: neural models trained on the leakage-safe split with standard augmentation;\n    2. keep those within F1_TOLERANCE of the best macro-F1 (differences below that are noise here);\n    3. among them take the lowest single-thread CPU latency (ties: smaller file);\n    4. if the field-style (\"robust\") variant of that architecture loses at most\n       ROBUST_CLEAN_TOLERANCE macro-F1 on the clean test set and has a higher mean accuracy under\n       the stress conditions, deploy the robust variant instead.\n    ",
+  "f1_tolerance": 0.01,
+  "best_macro_f1": 0.9666527851595311,
+  "eligible_runs": [
+    "mobilenetv2_safe"
+  ],
+  "selected_run": "mobilenetv2_safe",
+  "deployed_run": "mobilenetv2_safe",
+  "robust_variant_considered": true,
+  "robust_run": "mobilenetv2_safe_robust",
+  "robust_macro_f1": 0.9401266855859849,
+  "standard_macro_f1": 0.9666527851595311,
+  "mean_stress_acc_standard": 0.7623308270676691,
+  "mean_stress_acc_robust": 0.8563157894736843,
+  "robust_deployed": false
+}

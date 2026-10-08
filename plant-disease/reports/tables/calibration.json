@@ -1,0 +1,10 @@
+{
+  "run": "mobilenetv2_safe",
+  "temperature": 0.5201234726180402,
+  "fitted_on": "validation (1900 images)",
+  "test_ece_before": 0.12584209743428898,
+  "test_ece_after": 0.006091032748935261,
+  "test_mean_confidence_before": 0.8412712216377258,
+  "test_mean_confidence_after": 0.9722928404808044,
+  "test_accuracy": 0.9671132764920828
+}

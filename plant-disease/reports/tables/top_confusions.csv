@@ -1,0 +1,11 @@
+true,predicted,count,pct_of_true_class
+Tomato___Early_blight,Tomato___Septoria_leaf_spot,27,7.54
+Tomato___Early_blight,Tomato___Target_Spot,25,6.98
+Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,24,7.08
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Northern_Leaf_Blight,23,7.57
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,20,5.6
+Potato___healthy,Soybean___healthy,16,4.68
+Tomato___Early_blight,Tomato___Late_blight,16,4.47
+Tomato___Target_Spot,Tomato___healthy,15,4.42
+Tomato___Leaf_Mold,Tomato___Spider_mites Two-spotted_spider_mite,14,4.0
+Apple___Apple_scab,Apple___healthy,12,3.19

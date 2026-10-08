@@ -1,0 +1,10 @@
+.venv
+data
+logs
+notebooks
+reports
+tests
+models/runs
+**/__pycache__
+*.ipynb
+.git

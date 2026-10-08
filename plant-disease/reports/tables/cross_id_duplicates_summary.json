@@ -1,0 +1,12 @@
+{
+  "n_sampled": 400,
+  "kind_counts": {
+    "similar, not identical": 218,
+    "colour channels permuted": 146,
+    "same colours": 36
+  },
+  "channel_permuted_by_class": {
+    "Potato___healthy": 104,
+    "Apple___Cedar_apple_rust": 42
+  }
+}

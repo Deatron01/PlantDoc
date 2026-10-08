@@ -1,0 +1,15 @@
+{
+  "docker_available": true,
+  "build_ok": true,
+  "serves_ok": true,
+  "detail": "image plantdoc-app:latest (274 MB) built; /_stcore/health returned 200 on http://localhost:8501",
+  "checked_at": "2026-10-08 07:17",
+  "ui_test": {
+    "container_runtime": "LiteRT",
+    "container_top1_confidence_pct": 100.0,
+    "local_top1": "Tomato___Early_blight",
+    "local_top1_confidence_pct": 100.0,
+    "prediction_matches_local": true,
+    "test_image": "70d0d259-85a6-4be5-8d47-dba059c5c259___RS_Erly.B 7539.JPG"
+  }
+}

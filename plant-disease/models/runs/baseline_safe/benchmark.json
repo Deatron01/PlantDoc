@@ -1,0 +1,14 @@
+{
+  "model": "baseline",
+  "params": 2487676,
+  "deploy_format": "joblib",
+  "size_mb": 14.682824,
+  "img_size": 64,
+  "latency": {
+    "mean_ms": 39.05889768000293,
+    "median_ms": 38.956952000006595,
+    "p95_ms": 40.742283500003396,
+    "std_ms": 0.952767275135917,
+    "runs": 50
+  }
+}

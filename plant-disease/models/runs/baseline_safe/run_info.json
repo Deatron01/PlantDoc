@@ -1,0 +1,68 @@
+{
+  "train_time_s": 310.724946975708,
+  "epochs_run": null,
+  "test_accuracy": 0.9066686967113277,
+  "explained_variance_hog_pca": 0.7514832019805908,
+  "model": "baseline",
+  "split": "safe",
+  "aug": "standard",
+  "profile": "cpu_small",
+  "seed": 42,
+  "settings": {
+    "suffix": "",
+    "img_size": 128,
+    "baseline_img_size": 64,
+    "train_per_class": 300,
+    "val_per_class": 50,
+    "test_per_class": null,
+    "batch_size": 32,
+    "cnn": {
+      "epochs": 15,
+      "lr": 0.002,
+      "width": 32
+    },
+    "transfer": {
+      "head_epochs": 4,
+      "finetune_epochs": 6,
+      "head_lr": 0.002,
+      "finetune_lr": 0.0002,
+      "unfreeze_from_frac": 0.6
+    },
+    "autoencoder": {
+      "epochs": 6,
+      "latent_dim": 64,
+      "lr": 0.001
+    },
+    "baseline": {
+      "pca_components": 200,
+      "C": 10.0,
+      "hog_block_weight": 0.5
+    },
+    "eda_scan_limit": null,
+    "embed_per_class": 60,
+    "latency_runs": 200
+  },
+  "n_train": 11400,
+  "n_val": 1900,
+  "n_test": 13136,
+  "versions": {
+    "python": "3.11.17",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "processor": "i386",
+    "cpu_count": "8",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1",
+    "skimage": "0.26.0",
+    "tensorflow": "2.16.2",
+    "keras": "3.15.1",
+    "onnx": "1.16.2",
+    "onnxruntime": "1.23.2",
+    "tf2onnx": "1.17.0",
+    "PIL": "12.3.0",
+    "streamlit": "1.60.0",
+    "matplotlib": "3.11.2",
+    "gpu": "none"
+  }
+}

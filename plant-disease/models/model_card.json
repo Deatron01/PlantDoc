@@ -1,0 +1,50 @@
+{
+  "source_run": "mobilenetv2_safe",
+  "architecture": "mobilenetv2",
+  "augmentation": "standard",
+  "training_split": "safe",
+  "profile": "cpu_small",
+  "img_size": 128,
+  "temperature": 0.5201234726180402,
+  "calibration": "softmax(logits / temperature), T fitted on validation data",
+  "input": "float32 RGB, shape (1, H, W, 3), values 0..255 (normalisation is inside the model)",
+  "output": "softmax probabilities over 38 classes, order = models/labels.json",
+  "preprocessing": "EXIF transpose -> centre crop to square -> bilinear resize",
+  "test_accuracy_safe_split": 0.9671132764920828,
+  "files": {
+    "TFLite float32": "plant_disease.tflite",
+    "TFLite fp16": "plant_disease_fp16.tflite",
+    "TFLite dynamic": "plant_disease_dynamic.tflite",
+    "TFLite int8": "plant_disease_int8.tflite",
+    "ONNX": "plant_disease.onnx"
+  },
+  "preprocessing_parity": {
+    "n": 380,
+    "top1_agreement_pct": 99.21052631578947,
+    "accuracy_app_pipeline": 0.968421052631579,
+    "accuracy_tf_pipeline": 0.9710526315789474,
+    "mean_abs_prob_diff": 0.00018900375289376825
+  },
+  "low_confidence_threshold": 0.6,
+  "low_margin_threshold": 0.15,
+  "versions": {
+    "python": "3.11.17",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit",
+    "machine": "x86_64",
+    "processor": "i386",
+    "cpu_count": "8",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1",
+    "skimage": "0.26.0",
+    "tensorflow": "2.16.2",
+    "keras": "3.15.1",
+    "onnx": "1.16.2",
+    "onnxruntime": "1.23.2",
+    "tf2onnx": "1.17.0",
+    "PIL": "12.3.0",
+    "streamlit": "1.60.0",
+    "matplotlib": "3.11.2",
+    "gpu": "none"
+  }
+}

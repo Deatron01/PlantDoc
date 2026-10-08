@@ -1,0 +1,7 @@
+# Minimal runtime for the Streamlit app container (no TensorFlow needed).
+streamlit==1.60.0
+numpy==1.26.4
+pillow>=10,<13
+pillow-heif>=0.18
+ai-edge-litert>=1.0.1
+onnxruntime>=1.17

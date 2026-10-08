@@ -1,0 +1,16 @@
+class_a,class_b,cosine_similarity
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Northern_Leaf_Blight,0.842
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Target_Spot,0.765
+Grape___Black_rot,Grape___Esca_(Black_Measles),0.704
+Tomato___Early_blight,Tomato___Target_Spot,0.66
+Tomato___Septoria_leaf_spot,Tomato___Tomato_mosaic_virus,0.647
+Tomato___Target_Spot,Tomato___healthy,0.637
+"Pepper,_bell___Bacterial_spot","Pepper,_bell___healthy",0.631
+Tomato___Early_blight,Tomato___Spider_mites Two-spotted_spider_mite,0.631
+Tomato___Bacterial_spot,Tomato___Septoria_leaf_spot,0.608
+Tomato___Bacterial_spot,Tomato___Early_blight,0.604
+Raspberry___healthy,Strawberry___healthy,0.584
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___healthy,0.581
+Peach___Bacterial_spot,Peach___healthy,0.576
+Tomato___Leaf_Mold,Tomato___Tomato_mosaic_virus,0.567
+Grape___Black_rot,Grape___healthy,0.564

@@ -1,0 +1,7 @@
+{
+  "run": "mobilenetv2_safe",
+  "n": 304,
+  "mean_leaf_focus": 0.8667962748978382,
+  "median_leaf_focus": 0.9290998866539515,
+  "mean_leaf_mask_area": 0.47992032766342163
+}

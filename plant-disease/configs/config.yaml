@@ -1,0 +1,97 @@
+# Central configuration. Select a profile with `--profile <name>` or the PROFILE env var.
+#   smoke     - seconds; proves the pipeline end-to-end (CI / reproducibility check)
+#   cpu_small - what was actually run for the report on a laptop CPU (no GPU)
+#   gpu       - mid-size settings for one desktop GPU (not run for the report)
+#   full      - full-scale settings for a GPU machine (not run for the report)
+seed: 42
+profile: cpu_small
+figure_language: hu                  # hu | en - language of figure titles/labels (the report and slides are Hungarian)
+
+paths:
+  raw_root: data/raw/extracted        # contains train/, valid/, test_flat/
+  own_photos: data/own_photos         # <class_name>/*.jpg, added by the user
+  interim: data/interim
+  models: models
+  runs: models/runs
+  figures: reports/figures
+  tables: reports/tables
+
+data:
+  group_val_frac: 0.15                # leakage-safe split, fractions of SOURCE IMAGES (groups)
+  group_test_frac: 0.15
+  naive_val_frac: 0.10                # original protocol: random carve-out of Kaggle train
+  phash_near_dup_threshold: 6         # Hamming distance (64-bit pHash) listed as near-duplicate candidate
+  phash_merge_threshold: 2            # pairs this close are merged into one source group (strict hold-out)
+
+app:
+  low_confidence_threshold: 0.60      # top-1 probability below this triggers the warning
+  low_margin_threshold: 0.15          # top1 - top2 below this triggers the warning
+
+profiles:
+  smoke:
+    suffix: _smoke                    # run dirs get this suffix so real results are never overwritten
+    img_size: 64
+    baseline_img_size: 48
+    train_per_class: 12
+    val_per_class: 6
+    test_per_class: 6
+    batch_size: 32
+    cnn: {epochs: 2, lr: 0.002, width: 16}
+    transfer: {head_epochs: 1, finetune_epochs: 1, head_lr: 0.002, finetune_lr: 0.0002, unfreeze_from_frac: 0.7}
+    autoencoder: {epochs: 1, latent_dim: 32, lr: 0.001}
+    baseline: {pca_components: 32, C: 10.0, hog_block_weight: 0.5}
+    eda_scan_limit: 600
+    embed_per_class: 6
+    latency_runs: 20
+
+  cpu_small:
+    suffix: ""
+    img_size: 128
+    baseline_img_size: 64
+    train_per_class: 300
+    val_per_class: 50
+    test_per_class: null              # null = use every test image
+    batch_size: 32
+    cnn: {epochs: 15, lr: 0.002, width: 32}
+    transfer: {head_epochs: 4, finetune_epochs: 6, head_lr: 0.002, finetune_lr: 0.0002, unfreeze_from_frac: 0.6}
+    autoencoder: {epochs: 6, latent_dim: 64, lr: 0.001}
+    baseline: {pca_components: 200, C: 10.0, hog_block_weight: 0.5}
+    eda_scan_limit: null
+    embed_per_class: 60
+    latency_runs: 200
+
+  gpu:                                # mid-size run for a single desktop GPU (e.g. RTX 3070 Ti) - NOT run for the report
+    suffix: _gpu
+    img_size: 160
+    baseline_img_size: 64
+    train_per_class: 1000
+    val_per_class: 150
+    test_per_class: null
+    batch_size: 64
+    cache_images: false               # decode on the fly instead of holding the training set in RAM
+    cnn: {epochs: 25, lr: 0.002, width: 32}
+    transfer: {head_epochs: 4, finetune_epochs: 10, head_lr: 0.002, finetune_lr: 0.0002, unfreeze_from_frac: 0.5}
+    autoencoder: {epochs: 10, latent_dim: 64, lr: 0.001}
+    baseline: {pca_components: 200, C: 10.0, hog_block_weight: 0.5}
+    baseline_train_per_class: 300     # the kernel SVM stays at the cpu_small size
+    eda_scan_limit: null
+    embed_per_class: 100
+    latency_runs: 200
+
+  full:                               # everything, 224 px - NOT run for the report (GPU strongly recommended)
+    suffix: _full
+    img_size: 224
+    baseline_img_size: 96
+    train_per_class: null             # null = all training images
+    val_per_class: null
+    test_per_class: null
+    batch_size: 64
+    cache_images: false
+    cnn: {epochs: 40, lr: 0.002, width: 48}
+    transfer: {head_epochs: 5, finetune_epochs: 20, head_lr: 0.002, finetune_lr: 0.0001, unfreeze_from_frac: 0.3}
+    autoencoder: {epochs: 20, latent_dim: 128, lr: 0.001}
+    baseline: {pca_components: 300, C: 10.0, hog_block_weight: 0.5}
+    baseline_train_per_class: 600
+    eda_scan_limit: null
+    embed_per_class: 150
+    latency_runs: 300

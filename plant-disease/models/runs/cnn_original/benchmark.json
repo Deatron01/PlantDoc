@@ -1,0 +1,22 @@
+{
+  "model": "cnn",
+  "params": 158758,
+  "deploy_format": "tflite float32",
+  "img_size": 128,
+  "size_mb": 0.640268,
+  "keras_size_mb": 2.031577,
+  "latency": {
+    "mean_ms": 9.314704980000386,
+    "median_ms": 9.2058485000166,
+    "p95_ms": 9.974240850007728,
+    "std_ms": 0.5541694806924425,
+    "runs": 200
+  },
+  "latency_4threads": {
+    "mean_ms": 8.901804340001718,
+    "median_ms": 8.772972999963713,
+    "p95_ms": 9.974640749990723,
+    "std_ms": 0.5984551598263544,
+    "runs": 200
+  }
+}
