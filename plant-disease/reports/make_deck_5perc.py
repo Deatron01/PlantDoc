@@ -1,4 +1,4 @@
-"""5 perces, konnyen kovetheto PlantDoc-prezentacio (6 dia, eloadoi jegyzetekkel).
+"""Kb. 7 perces, konnyen kovetheto PlantDoc-prezentacio (9 dia, eloadoi jegyzetekkel).
 
 Minden dia cime maga az elmondando uzenet. A szamok a reports/tables es models/ fajlokbol jonnek.
 Futtatas (a plant-disease mappabol): .venv\\Scripts\\python.exe reports\\make_deck_5perc.py
@@ -73,6 +73,27 @@ for f in ("apple_apple_scab", "grape_black_rot", "corn_maize_common_rust", "pepp
     ImageOps.fit(Image.open(EX / f"{f}.jpg").convert("RGB"), (400, 400)).save(IMG / f"{f}.png")
 app = Image.open(FIG / "16a_app_high_confidence.png")
 app.crop((740, 0, app.width, app.height)).save(IMG / "app.png")
+
+# augmentacios peldak a 06-os abrabol: (oszlop, sor) csempek, csak a kep, az abra feliratai nelkul
+AUG_X = [158, 812, 1466, 2121, 2775, 3429, 4083, 4737, 5391]
+AUG_Y = [297, 1034, 1771, 2508]
+fig06 = Image.open(FIG / "06_preprocessing_augmentation.png").convert("RGB")
+AUG_TILES = []
+for k, col in enumerate((0, 1, 4, 5, 6, 8)):
+    x0, y0 = AUG_X[col] + 3, AUG_Y[0] + 3
+    fig06.crop((x0, y0, x0 + 592, y0 + 592)).resize((400, 400), Image.LANCZOS).save(IMG / f"aug_{k}.png")
+    AUG_TILES.append(IMG / f"aug_{k}.png")
+
+hist = pd.read_csv(ROOT / "models" / "runs" / card["source_run"] / "history.csv")
+stress_all = pd.read_csv(TAB / "stress_test.csv")
+rob = stress_all[stress_all["run"] == card["source_run"] + "_robust"].set_index("condition")["accuracy"]
+mc_all = pd.read_csv(TAB / "model_comparison_safe_table.csv")
+ROB_ACC = float(mc_all[(mc_all["model"] == "mobilenetv2") & (mc_all["aug"] == "robust")]["accuracy"].iloc[0])
+FLAGS = dq["flag_counts"]
+N_FLAGGED = FLAGS["too_dark"] + FLAGS["too_bright"] + FLAGS["low_contrast"] + FLAGS["blurry"]
+N_HEAD = int((hist["stage"] == "head").sum())
+N_FT = int((hist["stage"] == "finetune").sum())
+TRAIN_MIN = float(mc.loc["mobilenetv2", "train_time_min"])
 
 # a ket leggyakrabban kevert osztaly egy-egy kepe a Kaggle zipbol (ha megvan)
 pair = (tc.iloc[0]["true"], tc.iloc[0]["predicted"])
@@ -216,7 +237,56 @@ notes(s, "~45 mp\n\n"
          "Fontos tudni: ezek laborfotók, egy levél egyszerű háttér előtt. Egy kertben készült fotó ennél jóval nehezebb, "
          "erre a végén visszatérek.")
 
-# ---------------- 3. adatszivargas (1:15-2:10) ----------------
+# ---------------- 3. adatfeldolgozas ----------------
+s = new()
+title(s, f"Adatfeldolgozás: {num(N_ALL)} képből független csoportok",
+      "Mit csináltunk a képekkel, mielőtt a modell egyet is látott volna")
+steps = [
+    ("Beolvasás", "Minden kép teljes dekódolása, méret és színmód ellenőrzése",
+     f"{dq['n_corrupted']} sérült", "mind 256×256 px, RGB"),
+    ("Minőség", "Fényerő, kontraszt és élesség mérése: túl sötét, túl világos, elmosódott?",
+     f"{num(N_FLAGGED)} jelölt", "átnéztük, de bent hagytuk"),
+    ("Duplikátumok", "MD5: bájtra azonos fájlok · pHash: szinte azonos képek, minden tükrözésre és forgatásra",
+     num(dq["near_dup_pairs_total"]), "közel azonos képpár"),
+    ("Csoportosítás", "Egy forrásfotó összes változata és a szinte azonos képek egy csoportba kerülnek",
+     num(dq["n_groups_strict"]), "független csoport"),
+    ("Felosztás", "Egész csoportok kerülnek egy halmazba, osztályonként arányosan",
+     "70/15/15", "tanító / validáció / teszt"),
+]
+cw, gap = 2.25, 0.225
+for i, (head, desc, big, small) in enumerate(steps):
+    x = 0.6 + i * (cw + gap)
+    box(s, x, 2.1, cw, 3.55, PALE)
+    circ = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.2), Inches(2.3), Inches(0.5), Inches(0.5))
+    circ.fill.solid()
+    circ.fill.fore_color.rgb = LEAF
+    circ.line.fill.background()
+    circ.shadow.inherit = False
+    text(s, x + 0.2, 2.3, 0.5, 0.5, str(i + 1), size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
+         anchor=MSO_ANCHOR.MIDDLE, font=HEAD)
+    text(s, x + 0.2, 2.95, cw - 0.35, 0.4, head, size=17, bold=True)
+    text(s, x + 0.2, 3.4, cw - 0.35, 1.2, desc, size=12.5, color=SLATE, space=0)
+    text(s, x + 0.2, 4.55, cw - 0.35, 0.5, big, size=24, bold=True, font=HEAD, color=LEAF)
+    text(s, x + 0.2, 5.05, cw - 0.35, 0.55, small, size=11.5, color=SLATE, space=0)
+    if i < len(steps) - 1:
+        arrow(s, x + cw + 0.02, 3.7, w=0.19, h=0.3)
+box(s, 0.6, 5.95, 12.15, 0.95, INK)
+text(s, 0.9, 5.95, 11.6, 0.95, [[
+    ("Tanításhoz ebből: ", {"bold": True, "color": LEAF_PALE}),
+    (f"300 kép osztályonként ({num(300 * dq['n_classes'])}), validáció 50 / osztály, teszt: "
+     f"mind a {num(N_TEST)} független tesztkép. Laptop-processzoron ennyi fért bele.", {"color": WHITE}),
+]], size=15, anchor=MSO_ANCHOR.MIDDLE)
+notes(s, "~50 mp\n\n"
+         "Mielőtt bármit tanítottunk, végigmentünk az összes képen.\n"
+         f"Először mindet beolvastuk: egyik sem volt sérült, és mind 256-szor 256 pixeles színes kép.\n"
+         f"Utána képenként mértük a fényerőt, a kontrasztot és az élességet. Kb. {num(N_FLAGGED)} kép lett gyanús, "
+         "főleg túl világos. Ezeket átnéztük, de bent hagytuk, mert a valódi fotók is lehetnek ilyenek.\n"
+         "A legfontosabb lépés a duplikátumkeresés: egy ujjlenyomat-szerű hash-sel megkerestük a szinte azonos képeket, "
+         "akkor is, ha tükrözve vagy elforgatva vannak.\n"
+         f"Ezekből {num(dq['n_groups_strict'])} csoportot képeztünk: egy csoport egy eredeti fotó és az összes másolata. "
+         "A felosztásnál egy csoport mindig egyben marad. Hogy ez miért kell, azt a következő dia mutatja.")
+
+# ---------------- 4. adatszivargas ----------------
 s = new()
 title(s, f"Csapda: a tesztképek {pct(LEAK, 0)}-át a modell már látta tanuláskor",
       "A Kaggle ugyanazt a fotót tükrözve vagy elforgatva a tanító- és a tesztképek közé is betette")
@@ -246,7 +316,132 @@ notes(s, "~55 mp\n\n"
          "Ezért újra felosztottam az adatot forrásfotónként: egy levél minden változata ugyanabba a halmazba kerül. "
          "A pontosság ezen a felosztáson alig változott, de így biztos, hogy a mért szám őszinte.")
 
-# ---------------- 4. modellek (2:10-3:10) ----------------
+# ---------------- 5. eloefeldolgozas + augmentacio ----------------
+s = new()
+title(s, "Előfeldolgozás: 128 px, tanításkor véletlen torzítással",
+      "A torzítás miatt a modell nem a konkrét képet, hanem a betegség jegyeit tanulja meg")
+tw, tg = 1.75, 0.33
+labels = [(0, 1, "Eredeti"), (1, 1, "Bemenet"), (2, 2, "Standard augmentáció"), (4, 2, "Robusztus augmentáció")]
+for start, n, lab in labels:
+    x = 0.6 + start * (tw + tg)
+    w = n * tw + (n - 1) * tg
+    col = LEAF if start == 2 else (AMBER if start == 4 else SLATE)
+    text(s, x, 1.95, w, 0.35, lab, size=14, bold=True, color=col, align=PP_ALIGN.CENTER)
+for k, p in enumerate(AUG_TILES):
+    x = 0.6 + k * (tw + tg)
+    pic(s, p, x, 2.35, tw)
+    if k in (0, 1):
+        arrow(s, x + tw + 0.06, 2.35 + tw / 2 - 0.13, w=0.21, h=0.26)
+text(s, 0.6, 4.15, tw, 0.3, "256×256 px", size=12, color=SLATE, align=PP_ALIGN.CENTER)
+text(s, 0.6 + tw + tg, 4.15, tw, 0.3, "128×128 px", size=12, color=SLATE, align=PP_ALIGN.CENTER)
+cards = [
+    ("Minden képre", PALE, INK, [
+        "Kicsinyítés 256 → 128 px-re, simítással.",
+        "A normalizálás a modell első rétege, így az app a nyers képet adja át, nem lehet elrontani.",
+    ]),
+    ("Standard: ezt használjuk", LEAF_PALE, INK, [
+        "Véletlen tükrözés és 90°-os forgatás, kivágás (80–100%), fényerő és kontraszt ±10%.",
+        "Minden epochban más változatot lát ugyanabból a képből.",
+    ]),
+    ("Robusztus: kipróbáltuk", RGBColor(0xFB, 0xEF, 0xD9), INK, [
+        "Háttércsere, erős kivágás, színeltolás, elmosás: „kerti fotót” utánoz.",
+        [("Elmosódott képen ", {}), (f"{pct(stress['blur'], 0)} → {pct(rob['blur'], 0)}", {"bold": True}),
+         (", de tiszta képen ", {}), (f"{pct(BEST['accuracy'])} → {pct(ROB_ACC)}", {"bold": True}), (".", {})],
+    ]),
+]
+for i, (head, fill, colr, lines) in enumerate(cards):
+    x = 0.6 + i * 4.12
+    box(s, x, 4.6, 3.95, 2.35, fill)
+    text(s, x + 0.25, 4.78, 3.5, 0.4, head, size=17, bold=True, color=colr)
+    text(s, x + 0.25, 5.25, 3.5, 1.65, lines, size=13.5, color=colr, space=6)
+notes(s, "~50 mp\n\n"
+         "Minden képet 128-szor 128 pixelre kicsinyítünk: így fér bele a tanítás egy laptopba, és így gyors a telefonon is.\n"
+         "A normalizálás a modell része, ezért az alkalmazásnak csak a nyers képet kell átadnia.\n"
+         "Tanítás közben minden képet véletlenszerűen torzítunk: tükrözzük, forgatjuk, kivágunk belőle, "
+         "kicsit változtatunk a fényerőn. Így a modell nem a konkrét képet magolja be, hanem a foltok mintázatát tanulja.\n"
+         "Kipróbáltunk egy erősebb, robusztus változatot is, ami kerti fotót utánoz: háttércsere, elmosás, színeltolás. "
+         f"Ez elmosódott képen sokkal jobb, {pct(stress['blur'], 0)} helyett {pct(rob['blur'], 0)}, de a tiszta tesztképeken "
+         f"rosszabb, {pct(BEST['accuracy'])} helyett {pct(ROB_ACC)}. Mivel a teszt laborfotókból áll, a standard változat maradt.")
+
+# ---------------- 6. tanitas menete ----------------
+s = new()
+title(s, "Tanítás két lépésben: először a fej, aztán finomhangolás",
+      f"MobileNetV2 transzfertanulással: {N_HEAD + N_FT} epoch, {TRAIN_MIN:.0f} perc laptop-processzoron")
+phases = [
+    (f"1. lépés · {N_HEAD} epoch", "Az ImageNeten előtanított háló befagyasztva. Csak az új osztályozó fej tanul, "
+                                    f"ami {dq['n_classes']} osztályra dönt."),
+    (f"2. lépés · {N_FT} epoch", "A háló felső 40%-át is feloldjuk, és 10× kisebb tanulási rátával "
+                                 "ráhangoljuk a levelekre."),
+]
+for i, (head, desc) in enumerate(phases):
+    y = 2.1 + i * 1.3
+    box(s, 0.6, y, 6.3, 1.15, LEAF_PALE if i else PALE)
+    text(s, 0.9, y + 0.13, 5.8, 0.4, head, size=17, bold=True, color=LEAF if i else INK)
+    text(s, 0.9, y + 0.5, 5.8, 0.65, desc, size=13.5, color=SLATE, space=0)
+settings = [
+    ("Bemenet", "128×128 px, 300 kép / osztály, 32-es kötegek"),
+    ("Optimalizáló", "Adam, koszinuszosan csökkenő tanulási ráta"),
+    ("Veszteség", "kereszt-entrópia, 0,1-es címkesimítással"),
+    ("Mentés", "a legjobb validációs epoch, korai leállítással"),
+]
+box(s, 0.6, 4.75, 6.3, 2.2, INK)
+for i, (k, v) in enumerate(settings):
+    y = 4.95 + i * 0.47
+    text(s, 0.9, y, 1.7, 0.4, k, size=14, bold=True, color=LEAF_PALE)
+    text(s, 2.55, y, 4.2, 0.4, v, size=14, color=WHITE)
+
+from pptx.chart.data import CategoryChartData  # noqa: E402
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION  # noqa: E402
+
+cd = CategoryChartData()
+cd.categories = [str(e) for e in hist["epoch"]]
+cd.add_series("Tanító (torzított képek)", [round(v * 100, 1) for v in hist["accuracy"]])
+cd.add_series("Validáció", [round(v * 100, 1) for v in hist["val_accuracy"]])
+gf = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(7.2), Inches(2.0), Inches(5.6), Inches(4.35), cd)
+ch = gf.chart
+ch.has_title = True
+ch.chart_title.text_frame.text = "Pontosság epochonként (%)"
+tp = ch.chart_title.text_frame.paragraphs[0]
+tp.runs[0].font.size, tp.runs[0].font.bold, tp.runs[0].font.name = Pt(14), True, BODY
+tp.runs[0].font.color.rgb = INK
+ch.has_legend = True
+ch.legend.position = XL_LEGEND_POSITION.BOTTOM
+ch.legend.include_in_layout = False
+ch.legend.font.size, ch.legend.font.name = Pt(12), BODY
+va = ch.value_axis
+va.minimum_scale, va.maximum_scale, va.major_unit = 70, 100, 10
+va.tick_labels.font.size = Pt(11)
+va.major_gridlines.format.line.color.rgb = RGBColor(0xE2, 0xE7, 0xE4)
+va.format.line.fill.background()
+ca = ch.category_axis
+ca.tick_labels.font.size = Pt(11)
+ca.has_title = True
+ca.axis_title.text_frame.text = "epoch"
+ca.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
+for ser, colr in zip(ch.plots[0].series, (LEAF, AMBER)):
+    ser.format.line.color.rgb = colr
+    ser.format.line.width = Pt(2.5)
+    ser.smooth = False
+    ser.marker.format.fill.solid()
+    ser.marker.format.fill.fore_color.rgb = colr
+    ser.marker.format.line.color.rgb = colr
+text(s, 7.2, 6.45, 5.6, 0.5, [[(f"1–{N_HEAD}: csak a fej  ·  {N_HEAD + 1}–{N_HEAD + N_FT}: finomhangolás  ·  "
+                                f"legjobb validáció: {pct(hist['val_accuracy'].max())}", {})]],
+     size=12, color=SLATE, align=PP_ALIGN.CENTER)
+notes(s, "~55 mp\n\n"
+         "A győztes modellt, a MobileNetV2-t nem nulláról tanítottuk. Ez a háló már több mint egymillió képen megtanulta, "
+         "hogyan néznek ki az élek, textúrák és formák. Ezt a tudást vettük át: ez a transzfertanulás.\n"
+         f"Első lépésben {N_HEAD} epochig a hálót befagyasztottuk, és csak a végére tett új osztályozó réteg tanult.\n"
+         f"Második lépésben {N_FT} epochig a háló felső részét is engedtük tanulni, de tízszer kisebb lépésközzel, "
+         "hogy ne rontsuk el, amit már tud.\n"
+         f"A grafikonon látszik: a validációs pontosság {pct(hist['val_accuracy'].iloc[0], 0)}-ról "
+         f"{pct(hist['val_accuracy'].max())}-ra nőtt, és a tanító és a validációs görbe együtt halad, tehát nem tanulta be a képeket.\n"
+         f"Az {N_HEAD + 1}. epochnál a tanító pontosság visszaesik: ekkor oldottuk fel a háló felső részét. Ez egy kicsit "
+         "megzavarja, de egy epoch alatt visszaáll, és túl is lépi a korábbit.\n"
+         f"Az egész {TRAIN_MIN:.0f} perc volt egy laptop processzorán. A saját kis hálót nulláról tanítottuk 15 epochig, "
+         "az SVM pedig kézzel számolt alak- és színjellemzőkből dönt.")
+
+# ---------------- 7. modellek ----------------
 s = new()
 title(s, f"A MobileNetV2 nyert: a tesztképek {pct(BEST['accuracy'])}-a helyes",
       f"Négy modell, ugyanazon a {num(N_TEST)} tesztképen, laptop-processzoron tanítva")
@@ -319,7 +514,7 @@ text(s, 0.7, 0.55, 12.0, 0.9, "Összegzés", size=34, bold=True, font=HEAD, colo
 points = [
     (pct(BEST["accuracy"]), "tesztpontosság, őszinte, fotónként elkülönített felosztáson"),
     (f"{BEST['size_mb']:.0f} MB", f"a modell mérete, egy kép kb. {BEST['latency_ms']:.0f} ms alatt"),
-    ("Web + Android", "az alkalmazás működik, az androidos változat lefordul"),
+    ("Asztal + telefon", "az alkalmazás Windowson és Androidon is fut, internet nélkül"),
 ]
 for i, (big, small) in enumerate(points):
     x = 0.7 + i * 4.1
@@ -329,7 +524,7 @@ box(s, 0.7, 4.45, 11.9, 1.85, DARK_CARD)
 text(s, 1.05, 4.7, 5.4, 1.5, [
     [("Korlátok", {"bold": True, "color": LEAF_PALE, "size": 18})],
     "Laborfotókon tanult, valódi kerti fotón nem mértem",
-    "Valódi telefonon még nem próbáltam ki",
+    "Elmosódott fotón jóval gyengébb",
 ], size=15, color=WHITE, space=5)
 text(s, 6.85, 4.7, 5.5, 1.5, [
     [("Következő lépés", {"bold": True, "color": LEAF_PALE, "size": 18})],
@@ -339,8 +534,8 @@ text(s, 6.85, 4.7, 5.5, 1.5, [
 notes(s, "~40 mp\n\n"
          f"Összefoglalva: a MobileNetV2 egy őszinte, fotónként szétválasztott teszten {pct(BEST['accuracy'])}-os pontosságot ér el, "
          f"{BEST['size_mb']:.0f} megabájtos, és elég gyors egy telefonhoz.\n"
-         "A webes alkalmazás működik, az androidos változat lefordul.\n"
-         "A legnagyobb korlát, hogy laborfotókon tanult: kerti fotón és valódi telefonon még nem mértem. "
+         "Az alkalmazás asztali gépen és Android-telefonon is fut, internet nélkül, a telefonon egy kép felismerése pár ezredmásodperc.\n"
+         "A legnagyobb korlát, hogy laborfotókon tanult: valódi kerti fotón még nem mértem. "
          "Ez a következő lépés, plusz tanítás elmosott képekkel.\n"
          "Köszönöm a figyelmet, kérdések?")
 
