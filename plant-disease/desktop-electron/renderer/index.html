@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; style-src 'self'; script-src 'self'" />
+  <title>PlantDoc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">🌿</span><span>PlantDoc</span></div>
+
+    <section>
+      <h3 data-t="language">Nyelv</h3>
+      <div class="seg" id="lang">
+        <button data-lang="hu" class="on">Magyar</button>
+        <button data-lang="en">English</button>
+      </div>
+    </section>
+
+    <section>
+      <h3 data-t="settings">Beállítások</h3>
+      <label class="small" for="thr" data-t="threshold">Bizonytalansági küszöb</label>
+      <div class="slider"><input type="range" id="thr" min="0.30" max="0.95" step="0.05" /><output id="thrVal"></output></div>
+    </section>
+
+    <section>
+      <h3 data-t="model">Modell</h3>
+      <ul class="facts" id="facts"></ul>
+    </section>
+
+    <p class="hint" data-t="not_leaf"></p>
+  </aside>
+
+  <main>
+    <header>
+      <h1 data-t="title"></h1>
+      <p class="sub" data-t="subtitle"></p>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="upload" class="on" data-t="upload"></button>
+      <button data-tab="camera" data-t="camera"></button>
+      <button data-tab="examples" data-t="examples"></button>
+    </nav>
+
+    <section class="panel" id="panel-upload">
+      <div class="drop" id="drop">
+        <div class="drop-icon">⬆</div>
+        <div data-t="drop"></div>
+        <button class="primary" id="pick" data-t="pick"></button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="panel-camera">
+      <div class="camera">
+        <video id="video" autoplay playsinline></video>
+        <div class="cam-actions">
+          <button class="primary" id="camStart" data-t="cam_start"></button>
+          <button class="primary hidden" id="camShot" data-t="cam_shot"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="panel-examples">
+      <div class="grid" id="examples"></div>
+    </section>
+
+    <section class="result hidden" id="result">
+      <div class="col-left">
+        <h2 data-t="input"></h2>
+        <img id="inputImg" alt="" />
+        <div class="seen">
+          <canvas id="seen" width="128" height="128"></canvas>
+          <div class="small" id="seenCap"></div>
+        </div>
+      </div>
+      <div class="col-right">
+        <h2 data-t="result"></h2>
+        <div class="verdict" id="verdict"></div>
+        <div class="warn hidden" id="warn"></div>
+        <h4 data-t="top3"></h4>
+        <div id="top3"></div>
+        <h4 data-t="about"></h4>
+        <p id="about"></p>
+        <h4 data-t="care"></h4>
+        <p id="care"></p>
+      </div>
+    </section>
+
+    <section class="waiting" id="waiting" data-t="wait"></section>
+    <footer class="small" data-t="disclaimer"></footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -21,3 +21,9 @@ reports/.slide_assets/
 reports/**/.report_assets/
 reports/**/_*_light.md
 .DS_Store
+# desktop (Electron) and Android app build outputs; rebuild with `npm install && npm run installer` / `gradlew assembleDebug`
+desktop-electron/node_modules/
+desktop-electron/dist/
+mobile/android/.gradle/
+mobile/android/**/build/
+mobile/android/local.properties

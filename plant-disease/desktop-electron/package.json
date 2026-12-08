@@ -1,0 +1,77 @@
+{
+  "name": "plantdoc-desktop",
+  "productName": "PlantDoc",
+  "version": "1.0.0",
+  "description": "PlantDoc - levélbetegség-felismerő asztali alkalmazás (ONNX modell, helyben fut)",
+  "author": "Deatron01",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "dist": "electron-builder --win dir",
+    "installer": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "onnxruntime-node": "^1.23.2"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "hu.deatron01.plantdoc",
+    "productName": "PlantDoc",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../models/plant_disease.onnx",
+        "to": "models/plant_disease.onnx"
+      },
+      {
+        "from": "../models/labels.json",
+        "to": "models/labels.json"
+      },
+      {
+        "from": "../models/model_card.json",
+        "to": "models/model_card.json"
+      },
+      {
+        "from": "../app/disease_info.json",
+        "to": "app/disease_info.json"
+      },
+      {
+        "from": "../app/examples",
+        "to": "app/examples"
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PlantDoc",
+      "artifactName": "PlantDoc-Setup-${version}.exe"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

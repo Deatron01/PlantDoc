@@ -1,0 +1,154 @@
+{
+  "Apple___Apple_scab": {
+    "hu": {"name": "Alma – varasodás", "info": "A Venturia inaequalis gomba okozza: olajzöld, majd barnásfekete, bársonyos foltok a levélen és a gyümölcsön.", "care": "Gyűjtsd össze a lehullott lombot, ritkítsd a koronát a jobb szellőzésért, és tavasszal megelőző gombaölő kezelés javasolt."},
+    "en": {"name": "Apple – scab", "info": "Caused by the fungus Venturia inaequalis: olive-green, later dark velvety spots on leaves and fruit.", "care": "Remove fallen leaves, prune for air circulation and apply preventive fungicide in spring."}
+  },
+  "Apple___Black_rot": {
+    "hu": {"name": "Alma – fekete rothadás", "info": "A Botryosphaeria obtusa gomba okozza: lilás szegélyű, barna közepű („békaszem”) levélfoltok, rothadó gyümölcs.", "care": "Távolítsd el a mumifikálódott gyümölcsöket és az elhalt ágakat, metszés után fertőtlenítsd az eszközöket."},
+    "en": {"name": "Apple – black rot", "info": "Caused by Botryosphaeria obtusa: 'frog-eye' leaf spots with purple margins and rotting fruit.", "care": "Remove mummified fruit and dead wood, disinfect pruning tools."}
+  },
+  "Apple___Cedar_apple_rust": {
+    "hu": {"name": "Alma – borókarozsda", "info": "A Gymnosporangium rozsdagomba okozza: élénk narancssárga foltok a levél színén; a kórokozó borókán telel.", "care": "Ha lehet, távolítsd el a közeli borókákat, válassz ellenálló fajtát, virágzás körül megelőző kezelés segíthet."},
+    "en": {"name": "Apple – cedar apple rust", "info": "A Gymnosporangium rust: bright orange spots on the upper leaf surface; the fungus overwinters on junipers.", "care": "Remove nearby junipers if possible, choose resistant cultivars, protect around bloom."}
+  },
+  "Apple___healthy": {
+    "hu": {"name": "Alma – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Tartsd fenn a rendszeres metszést, a kiegyensúlyozott tápanyag-ellátást és a lombhigiéniát."},
+    "en": {"name": "Apple – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Keep up regular pruning, balanced nutrition and leaf-litter hygiene."}
+  },
+  "Blueberry___healthy": {
+    "hu": {"name": "Áfonya – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Az áfonya savanyú (pH 4,5–5,5) talajt és egyenletes vízellátást igényel."},
+    "en": {"name": "Blueberry – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Blueberries need acidic soil (pH 4.5–5.5) and even moisture."}
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "hu": {"name": "Cseresznye/meggy – lisztharmat", "info": "A Podosphaera clandestina gomba okozza: fehér, lisztszerű bevonat a fiatal leveleken, a levelek torzulnak.", "care": "Ritkítsd a lombot, kerüld a túlzott nitrogéntrágyázást, szükség esetén kénes vagy más lisztharmat elleni kezelés."},
+    "en": {"name": "Cherry – powdery mildew", "info": "Caused by Podosphaera clandestina: white powdery coating on young leaves, leaf distortion.", "care": "Thin the canopy, avoid excess nitrogen, use sulphur or another mildew fungicide if needed."}
+  },
+  "Cherry_(including_sour)___healthy": {
+    "hu": {"name": "Cseresznye/meggy – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Szellős korona és a lehullott lomb eltávolítása segít megelőzni a gombás betegségeket."},
+    "en": {"name": "Cherry – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "An open canopy and removing fallen leaves help prevent fungal disease."}
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "hu": {"name": "Kukorica – szürke levélfoltosság", "info": "A Cercospora zeae-maydis gomba okozza: az erek által határolt, téglalap alakú szürkésbarna foltok.", "care": "Vetésváltás, a fertőzött szármaradványok bedolgozása és toleráns hibrid választása csökkenti a fertőzést."},
+    "en": {"name": "Corn – gray leaf spot", "info": "Caused by Cercospora zeae-maydis: rectangular grey-tan lesions bounded by leaf veins.", "care": "Rotate crops, bury infected residue and choose tolerant hybrids."}
+  },
+  "Corn_(maize)___Common_rust_": {
+    "hu": {"name": "Kukorica – közönséges rozsda", "info": "A Puccinia sorghi gomba okozza: fahéjbarna, porzó rozsdatelepek a levél mindkét oldalán.", "care": "Ellenálló hibrid választása a leghatékonyabb; erős korai fertőzésnél gombaölő kezelés jöhet szóba."},
+    "en": {"name": "Corn – common rust", "info": "Caused by Puccinia sorghi: cinnamon-brown powdery pustules on both leaf surfaces.", "care": "Resistant hybrids are the best defence; fungicide only for severe early infection."}
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "hu": {"name": "Kukorica – északi levélfoltosság", "info": "Az Exserohilum turcicum gomba okozza: hosszú, szivar alakú szürkészöld, majd barna foltok.", "care": "Vetésváltás, szármaradványok kezelése és ellenálló hibrid; nedves időben figyeld az alsó leveleket."},
+    "en": {"name": "Corn – northern leaf blight", "info": "Caused by Exserohilum turcicum: long cigar-shaped grey-green to tan lesions.", "care": "Crop rotation, residue management and resistant hybrids; scout lower leaves in wet weather."}
+  },
+  "Corn_(maize)___healthy": {
+    "hu": {"name": "Kukorica – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Kiegyensúlyozott tápanyag-ellátás és megfelelő tőszám segít megőrizni az állomány egészségét."},
+    "en": {"name": "Corn – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Balanced nutrition and appropriate plant density keep the stand healthy."}
+  },
+  "Grape___Black_rot": {
+    "hu": {"name": "Szőlő – feketerothadás", "info": "A Guignardia bidwellii gomba okozza: sötét szegélyű barna levélfoltok, a bogyók fekete múmiává aszalódnak.", "care": "Távolítsd el a múmiákat és a fertőzött vesszőket, tartsd szellősen a lombfalat, virágzás körül védekezz."},
+    "en": {"name": "Grape – black rot", "info": "Caused by Guignardia bidwellii: brown leaf spots with dark borders; berries shrivel into black mummies.", "care": "Remove mummies and infected canes, keep the canopy open, protect around bloom."}
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "hu": {"name": "Szőlő – eszka (fekete kanyaró)", "info": "Fás részeket támadó gombakomplexum: az erek között „tigriscsíkos” sárgulás és barnulás, a bogyókon sötét foltok.", "care": "Nincs gyógyító kezelés: védd a metszési sebeket, száraz időben metssz, a súlyosan beteg tőkéket távolítsd el."},
+    "en": {"name": "Grape – esca (black measles)", "info": "A trunk-disease complex: 'tiger-stripe' yellowing and browning between veins, dark spots on berries.", "care": "No cure: protect pruning wounds, prune in dry weather, remove severely affected vines."}
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "hu": {"name": "Szőlő – izariopsziszos levélfoltosság", "info": "A Pseudocercospora vitis gomba okozza: szabálytalan sötétbarna foltok, erős fertőzésnél korai lombhullás.", "care": "Gyűjtsd össze a fertőzött lombot, javítsd a lombfal szellőzését; a szokásos gombaölő program általában elegendő."},
+    "en": {"name": "Grape – leaf blight (Isariopsis)", "info": "Caused by Pseudocercospora vitis: irregular dark brown spots, early defoliation when severe.", "care": "Remove infected leaves and improve airflow; the standard fungicide programme usually suffices."}
+  },
+  "Grape___healthy": {
+    "hu": {"name": "Szőlő – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Szellős lombfal és rendszeres zöldmunka csökkenti a gombás fertőzések kockázatát."},
+    "en": {"name": "Grape – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "An open canopy and regular green work reduce fungal risk."}
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "hu": {"name": "Narancs – citrus zöldülés (HLB)", "info": "Levélbolha által terjesztett baktérium okozza: aszimmetrikus, foltos sárgulás, apró, torz, keserű gyümölcs.", "care": "Nem gyógyítható: a fertőzött fát el kell távolítani, a levélbolhák ellen védekezni kell; gyanú esetén értesítsd a növényvédelmi hatóságot."},
+    "en": {"name": "Orange – citrus greening (HLB)", "info": "A psyllid-transmitted bacterium: asymmetric blotchy yellowing, small misshapen bitter fruit.", "care": "Incurable: remove infected trees, control psyllids and report suspected cases to plant-health authorities."}
+  },
+  "Peach___Bacterial_spot": {
+    "hu": {"name": "Őszibarack – baktériumos levélfoltosság", "info": "A Xanthomonas arboricola pv. pruni okozza: apró, szögletes foltok, amelyek kihullva „sörétes” levelet hagynak.", "care": "Válassz toleráns fajtát, kerüld a lombot áztató öntözést; rügyfakadáskor réztartalmú kezelés segíthet."},
+    "en": {"name": "Peach – bacterial spot", "info": "Caused by Xanthomonas arboricola pv. pruni: small angular spots that drop out leaving 'shot holes'.", "care": "Use tolerant cultivars, avoid overhead irrigation; copper sprays at bud break can help."}
+  },
+  "Peach___healthy": {
+    "hu": {"name": "Őszibarack – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Évenkénti metszés és a lemosó permetezés segít megelőzni a leggyakoribb betegségeket."},
+    "en": {"name": "Peach – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Annual pruning and dormant sprays prevent the most common diseases."}
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "hu": {"name": "Paprika – baktériumos levélfoltosság", "info": "Xanthomonas baktériumok okozzák: vizenyős, majd barna, sárga udvarral övezett apró foltok, levélhullás.", "care": "Használj fémzárolt, egészséges vetőmagot, kerüld a lombot nedvesítő öntözést, a fertőzött növényi részeket távolítsd el."},
+    "en": {"name": "Bell pepper – bacterial spot", "info": "Caused by Xanthomonas bacteria: water-soaked then brown spots with yellow halos, leaf drop.", "care": "Use certified disease-free seed, avoid wetting the foliage, remove infected plant parts."}
+  },
+  "Pepper,_bell___healthy": {
+    "hu": {"name": "Paprika – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Egyenletes vízellátás és vetésforgó (ne burgonyafélék után) segít megőrizni az egészségét."},
+    "en": {"name": "Bell pepper – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Even watering and crop rotation (not after other nightshades) keep it healthy."}
+  },
+  "Potato___Early_blight": {
+    "hu": {"name": "Burgonya – alternáriás levélfoltosság", "info": "Az Alternaria solani gomba okozza: koncentrikus gyűrűs („céltábla”) barna foltok, először az idősebb leveleken.", "care": "Vetésváltás, kiegyensúlyozott tápanyag-ellátás, a fertőzött lomb eltávolítása; szükség esetén gombaölő kezelés."},
+    "en": {"name": "Potato – early blight", "info": "Caused by Alternaria solani: brown 'target' spots with concentric rings, first on older leaves.", "care": "Rotate crops, keep plants well fed, remove infected foliage; fungicide if needed."}
+  },
+  "Potato___Late_blight": {
+    "hu": {"name": "Burgonya – burgonyavész", "info": "A Phytophthora infestans okozza: vizenyős, gyorsan terjedő sötét foltok, a fonákon fehér penészgyep; hűvös, nedves időben járványos.", "care": "Azonnal távolítsd el a fertőzött növényeket, ne öntözz a lombra; járványveszélyes időben megelőző kezelés szükséges."},
+    "en": {"name": "Potato – late blight", "info": "Caused by Phytophthora infestans: fast-spreading water-soaked dark lesions with white mould underneath; epidemic in cool wet weather.", "care": "Remove infected plants at once, do not wet the foliage; preventive sprays in blight weather."}
+  },
+  "Potato___healthy": {
+    "hu": {"name": "Burgonya – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Fémzárolt vetőgumó és legalább hároméves vetésforgó a legjobb megelőzés."},
+    "en": {"name": "Potato – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Certified seed tubers and a three-year rotation are the best prevention."}
+  },
+  "Raspberry___healthy": {
+    "hu": {"name": "Málna – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "A letermett vesszők eltávolítása és a szellős sor csökkenti a vesszőbetegségek kockázatát."},
+    "en": {"name": "Raspberry – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Removing fruited canes and keeping rows airy reduces cane diseases."}
+  },
+  "Soybean___healthy": {
+    "hu": {"name": "Szója – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Vetésváltás és oltott vetőmag segíti az egészséges állományt."},
+    "en": {"name": "Soybean – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Crop rotation and inoculated seed support a healthy stand."}
+  },
+  "Squash___Powdery_mildew": {
+    "hu": {"name": "Tök – lisztharmat", "info": "Lisztharmatgombák okozzák: fehér, porszerű telepek a levél színén, a levelek sárgulnak és elszáradnak.", "care": "Ültess ritkábban, öntözz a tövekhez, távolítsd el az erősen fertőzött leveleket; kénes vagy kálium-bikarbonátos kezelés segíthet."},
+    "en": {"name": "Squash – powdery mildew", "info": "Powdery mildew fungi: white powdery colonies on the leaf surface, leaves yellow and dry out.", "care": "Space plants out, water at the base, remove badly infected leaves; sulphur or potassium bicarbonate can help."}
+  },
+  "Strawberry___Leaf_scorch": {
+    "hu": {"name": "Szamóca – levélperzselés", "info": "A Diplocarpon earlianum gomba okozza: apró lilásvörös foltok, amelyek összefolyva megperzselt hatást keltenek.", "care": "Szüret után távolítsd el az idős, fertőzött lombot, kerüld a lombot áztató öntözést, ültess egészséges palántát."},
+    "en": {"name": "Strawberry – leaf scorch", "info": "Caused by Diplocarpon earlianum: small purplish spots that merge and make the leaf look scorched.", "care": "Remove old infected leaves after harvest, avoid overhead watering, plant healthy stock."}
+  },
+  "Strawberry___healthy": {
+    "hu": {"name": "Szamóca – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Talajtakarás és 3–4 évenkénti újratelepítés segít megőrizni az állomány egészségét."},
+    "en": {"name": "Strawberry – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Mulching and replanting every 3–4 years keep the bed healthy."}
+  },
+  "Tomato___Bacterial_spot": {
+    "hu": {"name": "Paradicsom – baktériumos levélfoltosság", "info": "Xanthomonas baktériumok okozzák: apró, sötét, zsírfényű foltok sárga udvarral a levélen és a bogyón.", "care": "Egészséges vetőmag és palánta, a lomb szárazon tartása, a fertőzött részek eltávolítása; réztartalmú kezelés lassíthatja."},
+    "en": {"name": "Tomato – bacterial spot", "info": "Caused by Xanthomonas bacteria: small dark greasy spots with yellow halos on leaves and fruit.", "care": "Clean seed and transplants, keep foliage dry, remove infected parts; copper can slow the spread."}
+  },
+  "Tomato___Early_blight": {
+    "hu": {"name": "Paradicsom – alternáriás levélfoltosság", "info": "Az Alternaria gomba okozza: koncentrikus gyűrűs barna foltok sárga szegéllyel, alulról felfelé terjed.", "care": "Távolítsd el az alsó fertőzött leveleket, takard a talajt, tartsd be a vetésforgót; szükség esetén gombaölő kezelés."},
+    "en": {"name": "Tomato – early blight", "info": "Caused by Alternaria: brown spots with concentric rings and yellow margins, moving up from the lower leaves.", "care": "Remove infected lower leaves, mulch, rotate crops; fungicide if needed."}
+  },
+  "Tomato___Late_blight": {
+    "hu": {"name": "Paradicsom – paradicsomvész", "info": "A Phytophthora infestans okozza: nagy, vizenyős, szürkésbarna foltok, a fonákon fehér penészkivirágzás; napok alatt elpusztíthatja a növényt.", "care": "Azonnal távolítsd el és semmisítsd meg a fertőzött részeket, ne öntözz a lombra; nedves időben megelőző védekezés kell."},
+    "en": {"name": "Tomato – late blight", "info": "Caused by Phytophthora infestans: large water-soaked grey-brown lesions with white mould underneath; can kill plants within days.", "care": "Remove and destroy infected parts immediately, keep foliage dry; preventive sprays in wet weather."}
+  },
+  "Tomato___Leaf_Mold": {
+    "hu": {"name": "Paradicsom – levélpenész", "info": "A Passalora fulva gomba okozza: a levél színén halványsárga foltok, a fonákon olajzöld-barna penészbevonat; főleg fóliában.", "care": "Csökkentsd a páratartalmat szellőztetéssel, ritkítsd a lombot, válassz ellenálló fajtát."},
+    "en": {"name": "Tomato – leaf mould", "info": "Caused by Passalora fulva: pale yellow spots above, olive-brown mould below; mostly under cover.", "care": "Lower humidity by ventilating, thin the foliage, choose resistant varieties."}
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "hu": {"name": "Paradicsom – szeptóriás levélfoltosság", "info": "A Septoria lycopersici gomba okozza: sok apró, kerek, világos közepű, sötét szegélyű folt az alsó leveleken.", "care": "Távolítsd el a fertőzött leveleket, takard a talajt, kerüld a felverődő vizet, tartsd be a vetésforgót."},
+    "en": {"name": "Tomato – Septoria leaf spot", "info": "Caused by Septoria lycopersici: many small round spots with pale centres and dark borders on lower leaves.", "care": "Remove infected leaves, mulch to stop splash, rotate crops."}
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "hu": {"name": "Paradicsom – kétfoltos takácsatka", "info": "Kártevő (Tetranychus urticae): apró sárgás szívásnyomok, bronzosodó levél, a fonákon finom szövedék; száraz melegben szaporodik fel.", "care": "Növeld a páratartalmat, mosd le a leveleket, kíméld a ragadozó atkákat; erős fertőzésnél atkaölő szer vagy ragadozó atka betelepítése."},
+    "en": {"name": "Tomato – two-spotted spider mite", "info": "A pest (Tetranychus urticae): fine yellow stippling, bronzing leaves, webbing underneath; thrives in hot dry conditions.", "care": "Raise humidity, rinse the leaves, protect predatory mites; miticide or released predators when severe."}
+  },
+  "Tomato___Target_Spot": {
+    "hu": {"name": "Paradicsom – korineszpórás levélfoltosság", "info": "A Corynespora cassiicola gomba okozza: barna, koncentrikus rajzolatú foltok a levélen, száron és bogyón.", "care": "Javítsd a szellőzést, távolítsd el az alsó leveleket és a növénymaradványokat; szükség esetén gombaölő kezelés."},
+    "en": {"name": "Tomato – target spot", "info": "Caused by Corynespora cassiicola: brown lesions with concentric patterns on leaves, stems and fruit.", "care": "Improve airflow, remove lower leaves and plant debris; fungicide if needed."}
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "hu": {"name": "Paradicsom – sárga levélsodródás vírus", "info": "Dohányliszteske által terjesztett vírus (TYLCV): felfelé kanalasodó, sárguló levelek, törpe növekedés, kevés termés.", "care": "Nem gyógyítható: távolítsd el a beteg növényt, védekezz a liszteskék ellen (sárga lapok, rovarháló), ültess ellenálló fajtát."},
+    "en": {"name": "Tomato – yellow leaf curl virus", "info": "A whitefly-transmitted virus (TYLCV): upward-curling yellow leaves, stunting, poor fruit set.", "care": "No cure: remove infected plants, control whiteflies (sticky traps, netting), plant resistant varieties."}
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "hu": {"name": "Paradicsom – mozaikvírus", "info": "A ToMV vírus okozza: világos- és sötétzöld mozaikfoltosság, torzuló, páfrányszerű levelek; érintéssel és eszközökkel terjed.", "care": "Nem gyógyítható: távolítsd el a beteg növényt, moss kezet és fertőtlenítsd az eszközöket, használj ellenálló fajtát."},
+    "en": {"name": "Tomato – mosaic virus", "info": "Caused by ToMV: light and dark green mosaic, distorted fern-like leaves; spreads by touch and tools.", "care": "No cure: remove infected plants, wash hands and disinfect tools, use resistant varieties."}
+  },
+  "Tomato___healthy": {
+    "hu": {"name": "Paradicsom – egészséges", "info": "A levélen nem látszik betegségre utaló tünet.", "care": "Kötözés, alsó levelek eltávolítása és tőre öntözés segít megelőzni a gombás betegségeket."},
+    "en": {"name": "Tomato – healthy", "info": "No disease symptoms are visible on the leaf.", "care": "Staking, removing lower leaves and watering at the base prevent fungal disease."}
+  }
+}

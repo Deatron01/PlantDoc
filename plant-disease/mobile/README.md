@@ -1,9 +1,9 @@
 # Mobile integration notes
 
-**Status: NOT built or run on a phone.** No Android/iOS toolchain run was possible in this project
-environment, so nothing below is claimed to work on a device. What *was* verified on a laptop CPU:
-the exact `.tflite` file a phone would load gives the same predictions as the Keras model
-(see `reports/tables/export_verification.csv`) and runs through the TFLite/LiteRT interpreter.
+**Status:** the Android app in `android/` builds (`gradlew assembleDebug`) and was run on a Samsung SM-S926B (Android 17).
+It uses LiteRT 1.4.2 (16 KB page-size compatible) and a Pillow-compatible bilinear resize (`Resample.kt`, unit-tested against Pillow).
+Verified on a laptop CPU: the `.tflite` file gives the same predictions as the Keras model
+(see `reports/tables/export_verification.csv`).
 
 ## What to ship
 
